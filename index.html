@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Деревня Аксентьево-Пушкино — с 1498 года</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --forest:    #2d4a2d;
+      --moss:      #4a6741;
+      --sage:      #7a9e6e;
+      --meadow:    #a8c49a;
+      --straw:     #e8d9b0;
+      --parchment: #f5ecd7;
+      --sand:      #d4b896;
+      --terracotta:#b5603a;
+      --rust:      #8b3d20;
+      --earth:     #5c3317;
+      --ink:       #1e1a14;
+      --smoke:     #f9f4ec;
+      --gold:      #c9933a;
+      --gilt:      #e8b84b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--smoke);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(29,26,20,.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,147,58,.3);
+      transition: padding .3s;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--gilt); letter-spacing: .08em;
+      text-decoration: none;
+    }
+    .nav-brand span { font-style: italic; opacity: .7; font-size: .85rem; display:block; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--straw); text-decoration: none; font-size: .85rem;
+      letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gilt); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--straw); margin: 5px 0; transition: .3s; }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    #hero {
+      position: relative; height: 100vh; min-height: 600px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; text-align: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1600&q=80');
+      background-size: cover; background-position: center 40%;
+      filter: brightness(.45) saturate(.8);
+      transform: scale(1.05);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.12) translateY(-1%); }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(44,70,40,.55) 0%, rgba(92,51,23,.45) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 780px; padding: 2rem;
+      animation: fadeUp .9s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-year {
+      display: inline-block;
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gilt); border-bottom: 1px solid var(--gold);
+      padding-bottom: .4rem; margin-bottom: 1.6rem;
+      animation: fadeUp .9s .15s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: #fff; line-height: 1.1; letter-spacing: .02em;
+      margin-bottom: 1.2rem;
+      animation: fadeUp .9s .25s ease both;
+    }
+    .hero-title em { color: var(--gilt); font-style: italic; }
+    .hero-sub {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: clamp(.95rem, 2.2vw, 1.2rem);
+      color: var(--meadow); line-height: 1.7; margin-bottom: 2.6rem;
+      animation: fadeUp .9s .35s ease both;
+    }
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Open Sans', sans-serif; font-size: .85rem;
+      letter-spacing: .18em; text-transform: uppercase; font-weight: 600;
+      color: var(--ink); background: var(--gilt);
+      padding: .9rem 2.8rem; border-radius: 2px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      animation: fadeUp .9s .45s ease both;
+      box-shadow: 0 4px 24px rgba(201,147,58,.4);
+    }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,147,58,.5); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,.5); font-size: .7rem; letter-spacing: .2em;
+      text-transform: uppercase; animation: pulse 2.5s ease-in-out infinite;
+    }
+    .hero-scroll i { display: block; font-size: 1.2rem; margin-top: .4rem; }
+    @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+    /* ─── SECTIONS ────────────────────────────────────────── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Open Sans', sans-serif; font-size: .75rem;
+      letter-spacing: .3em; text-transform: uppercase; color: var(--terracotta);
+      margin-bottom: .6rem; font-weight: 600;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--forest); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--terracotta); }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--terracotta), var(--gilt));
+      border-radius: 2px; margin-bottom: 2.5rem;
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────────── */
+    #about { background: var(--smoke); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+
+    .about-img-wrap {
+      position: relative; border-radius: 4px; overflow: hidden;
+      box-shadow: 12px 16px 0 var(--sand);
+    }
+    .about-img-wrap img { width: 100%; display: block; object-fit: cover; height: 420px; }
+    .about-img-badge {
+      position: absolute; bottom: 1.5rem; left: -1rem;
+      background: var(--forest); color: var(--gilt);
+      font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic;
+      padding: .6rem 1.2rem; border-radius: 2px;
+      box-shadow: 4px 4px 12px rgba(0,0,0,.25);
+    }
+
+    .about-text p { font-size: .95rem; line-height: 1.85; color: #3a3328; margin-bottom: 1rem; }
+
+    .stats-row { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+    .stat {
+      display: flex; align-items: center; gap: .8rem;
+      background: #fff; padding: .9rem 1.2rem; border-radius: 4px;
+      border-left: 3px solid var(--sage);
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      flex: 1; min-width: 120px;
+    }
+    .stat i { color: var(--sage); font-size: 1.4rem; }
+    .stat-info strong { display: block; font-size: 1.1rem; color: var(--forest); font-family:'Playfair Display',serif; }
+    .stat-info span { font-size: .75rem; color: #888; }
+
+    /* ─── HISTORY SCROLL ─────────────────────────────────── */
+    #history {
+      background: linear-gradient(135deg, var(--forest) 0%, #1e3319 60%, #3d2210 100%);
+      padding: 6rem 2rem; position: relative; overflow: hidden;
+    }
+    #history::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(201,147,58,.08) 0%, transparent 60%),
+        url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .history-inner { position: relative; z-index: 1; }
+    .history-header { text-align: center; margin-bottom: 4rem; }
+    .history-header .section-label { color: var(--gilt); }
+    .history-header .section-title { color: #fff; }
+    .history-header .section-title em { color: var(--gilt); }
+    .history-header .divider { margin: 0 auto 0; }
+
+    .parchment-card {
+      position: relative;
+      background: var(--parchment);
+      border-radius: 6px;
+      padding: 3.5rem 4rem 3rem;
+      max-width: 860px; margin: 0 auto;
+      box-shadow:
+        0 0 0 1px rgba(139,61,32,.2),
+        0 20px 60px rgba(0,0,0,.4),
+        inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .parchment-card::before {
+      content: '';
+      position: absolute; inset: 8px;
+      border: 1px solid rgba(139,61,32,.18);
+      border-radius: 3px; pointer-events: none;
+    }
+    /* aged texture */
+    .parchment-card::after {
+      content: '';
+      position: absolute; inset: 0; border-radius: 6px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E") repeat;
+      pointer-events: none;
+    }
+    .parchment-icon {
+      text-align: center; margin-bottom: 1.5rem;
+      font-size: 2.4rem; color: var(--terracotta);
+      opacity: .85;
+    }
+    .parchment-badge {
+      text-align: center;
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.05rem; color: var(--rust); letter-spacing: .08em;
+      margin-bottom: 1.8rem;
+    }
+    .parchment-badge::before,
+    .parchment-badge::after {
+      content: '—'; margin: 0 .6rem; opacity: .5;
+    }
+    .history-fact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--earth);
+      margin-bottom: 1.4rem; text-align: center;
+    }
+    .parchment-body {
+      font-family: 'Lora', serif; font-size: .98rem;
+      line-height: 1.95; color: #3b2a18;
+    }
+    .parchment-body p { margin-bottom: 1.1rem; }
+    .parchment-body p:last-child { margin-bottom: 0; }
+    .highlight-name {
+      color: var(--rust); font-weight: 600;
+    }
+    .parchment-body strong { color: var(--earth); }
+
+    .history-timeline {
+      display: flex; justify-content: center; gap: 0; margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+    .tl-item {
+      text-align: center; padding: 1.5rem 2rem;
+      border-right: 1px solid rgba(255,255,255,.12);
+      flex: 1; min-width: 160px;
+    }
+    .tl-item:last-child { border-right: none; }
+    .tl-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; color: var(--gilt); font-weight: 700;
+      display: block; margin-bottom: .3rem;
+    }
+    .tl-desc { font-size: .78rem; color: var(--meadow); line-height: 1.5; letter-spacing: .02em; }
+
+    /* ─── SIGHTS ──────────────────────────────────────────── */
+    #sights { background: #fff; }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .card {
+      background: var(--smoke);
+      border-radius: 6px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      transition: transform .3s, box-shadow .3s;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,.13); }
+    .card-img { height: 220px; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .card:hover .card-img img { transform: scale(1.07); }
+    .card-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; }
+    .card-icon { font-size: 1.6rem; color: var(--sage); margin-bottom: .8rem; }
+    .card-title {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      color: var(--forest); margin-bottom: .7rem;
+    }
+    .card-text { font-size: .87rem; color: #5a5040; line-height: 1.75; flex: 1; }
+    .card-tag {
+      display: inline-block; margin-top: 1.2rem;
+      font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--terracotta); font-weight: 600;
+      border-bottom: 1px solid var(--sand); padding-bottom: 2px;
+    }
+
+    /* ─── GALLERY ─────────────────────────────────────────── */
+    #gallery { background: var(--parchment); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    .gallery-item {
+      overflow: hidden; border-radius: 4px; position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:first-child { grid-column: span 2; }
+    .gallery-item img {
+      width: 100%; height: 240px; object-fit: cover;
+      transition: transform .5s;
+      display: block;
+    }
+    .gallery-item:first-child img { height: 340px; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item::after {
+      content: '\f002'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+      position: absolute; inset: 0;
+      background: rgba(44,70,40,.5); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; opacity: 0; transition: opacity .3s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ─── CONTACT ─────────────────────────────────────────── */
+    #contact { background: var(--smoke); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
+    .contact-info { }
+    .contact-item { display: flex; gap: 1.2rem; margin-bottom: 1.8rem; align-items: flex-start; }
+    .contact-item i {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--forest); color: var(--gilt);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0; margin-top: .1rem;
+    }
+    .contact-item strong { display: block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #999; margin-bottom: .2rem; }
+    .contact-item span, .contact-item a { font-size: .95rem; color: var(--ink); text-decoration: none; }
+    .contact-item a:hover { color: var(--terracotta); }
+    .social-links { display: flex; gap: .8rem; margin-top: 2rem; }
+    .social-links a {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid var(--sage);
+      color: var(--sage); display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; transition: background .2s, color .2s;
+      text-decoration: none;
+    }
+    .social-links a:hover { background: var(--sage); color: #fff; }
+
+    .map-wrap {
+      border-radius: 6px; overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,.1);
+      border: 3px solid #fff;
+    }
+    .map-wrap img { width: 100%; display: block; height: 340px; object-fit: cover; }
+    .map-placeholder {
+      height: 340px; background: var(--meadow);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: var(--forest); gap: .6rem;
+    }
+    .map-placeholder i { font-size: 2.4rem; opacity: .6; }
+    .map-placeholder span { font-size: .85rem; opacity: .7; }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.5);
+      text-align: center; padding: 2.5rem;
+      font-size: .82rem; letter-spacing: .04em;
+    }
+    footer strong { color: var(--gilt); }
+    footer a { color: var(--sand); text-decoration: none; }
+    footer a:hover { color: var(--gilt); }
+
+    /* ─── BACK TO TOP ─────────────────────────────────────── */
+    #back-top {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 99;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--terracotta); color: #fff;
+      border: none; cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,.25);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      transform: translateY(10px);
+    }
+    #back-top.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+    #back-top:hover { background: var(--rust); transform: translateY(-2px); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; gap: 1rem; position: absolute; top: 100%; left: 0; right: 0; background: rgba(29,26,20,.97); padding: 1.5rem; }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 1.2rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: span 2; }
+      .parchment-card { padding: 2rem 1.5rem; }
+      .history-timeline { flex-direction: column; }
+      .tl-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); }
+      .tl-item:last-child { border-bottom: none; }
+      .stats-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-brand" href="#hero">
+    Аксентьево - ныне Пушкино
+    <span>с 1498 года</span>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about">О деревне</a></li>
+    <li><a href="#history">История</a></li>
+    <li><a href="#sights">Достопримечательности</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-year">Основана в 1498 году</div>
+    <h1 class="hero-title">Деревня <em>Аксентьево</em></h1>
+    <p class="hero-sub">Земля наших предков.<br>Где каждый уголок хранит память пяти веков.</p>
+    <a href="#about" class="btn-primary">Узнать больше</a>
+  </div>
+  <div class="hero-scroll">Листайте вниз <i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800&q=80" alt="Деревня Аксентьево" />
+        <div class="about-img-badge">~ 525 лет истории ~</div>
+      </div>
+      <div>
+        <p class="section-label">О деревне</p>
+        <h2 class="section-title">Маленькая деревня<br>с <em>большой историей</em></h2>
+        <div class="divider"></div>
+        <div class="about-text">
+          <p>Аксентьево, ныне Пушкино — небольшая деревня в Ленинградской области, укрытая в окружении лесов, озер и болот. Здесь течёт неторопливая жизнь в гармонии с природой, а воздух пронизан запахом смолы, луговых трав и утренней росы.</p>
+          <p>Деревня стоит на берегу озера Спасс-Которское, окружённая смешанным лесом. Её тихие улочки, старинные дома и утопающие в зелени огороды создают ощущение, что время здесь идёт по-другому — неспешно, с достоинством, помня о прошлом.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <i class="fa-solid fa-users"></i>
+            <div class="stat-info">
+              <strong>~30 чел.</strong>
+              <span>Население</span>
+            </div>
+          </div>
+          <div class="stat">
+            <i class="fa-solid fa-water"></i>
+            <div class="stat-info">
+              <strong>озеро Спасс-Которское</strong>
+              <span>Водоём</span>
+            </div>
+          </div>
+          <div class="stat">
+            <i class="fa-solid fa-tree"></i>
+            <div class="stat-info">
+              <strong>Смешанные леса</strong>
+              <span>Природа</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="container history-inner">
+    <div class="history-header">
+      <p class="section-label">Исторический факт</p>
+      <h2 class="section-title">Страницы <em>летописи</em></h2>
+      <div class="divider" style="margin: 1rem auto 0;"></div>
+    </div>
+
+    <div class="parchment-card">
+      <div class="parchment-icon"><i class="fa-solid fa-scroll"></i></div>
+      <p class="parchment-badge">Знаете ли вы?</p>
+      <h3 class="history-fact-title">Первое упоминание — 1498 год</h3>
+      <div class="parchment-body">
+        <p>Наша деревня впервые документально упомянута в <strong>1498 году</strong> в писцовых книгах <strong>Шелонской пятины</strong> как деревня <strong>Оксентьево Надкоторское</strong>, входившая в Бельский погост Новгородской земли.</p>
+        <p>Её первым известным владельцем и основателем был <span class="highlight-name">Сенка (Семён) Оксентьев</span> — представитель сословия «земцев» (мелких новгородских землевладельцев). Ему вместе с сыном Ивашкой принадлежало <strong>4 обежи</strong> (мера земли), что указывает на небольшое, но самостоятельное хозяйство.</p>
+        <p>Это было время всего через 20 лет после окончательного падения независимости Новгорода и присоединения его к Москве. Земцы, как и Сенка Оксентьев, составляли основу местного общества — небогатые, но свободные хозяева, обрабатывавшие свою землю.</p>
+        <p>Его имя, данное деревне, она сохраняла веками, пройдя долгий путь <strong>от Оксентьева до Пушкино</strong>.</p>
+      </div>
+    </div>
+
+    <div class="history-timeline">
+      <div class="tl-item">
+        <span class="tl-year">1478</span>
+        <div class="tl-desc">Новгород присоединён к Москве. Конец Новгородской республики.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1498</span>
+        <div class="tl-desc">Первое упоминание деревни Оксентьево в писцовых книгах.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">XVI–XIX вв.</span>
+        <div class="tl-desc">Деревня развивается, сохраняя своё уникальное имя столетиями.</div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">Наши дни</span>
+        <div class="tl-desc">Наследие Сенки Оксентьева живёт в памяти местных жителей.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGHTS -->
+<section id="sights">
+  <div class="container">
+    <p class="section-label">Достопримечательности</p>
+    <h2 class="section-title">Что посмотреть<br>в <em>Аксентьево</em></h2>
+    <div class="divider"></div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=75" alt="Старая мельница" />
+        </div>
+        <div class="card-body">
+          <div class="card-icon"><i class="fa-solid fa-wind"></i></div>
+          <h3 class="card-title">Целебное озеро</h3>
+          <p class="card-text">Сразу за Марьиной горой, находится небольшое лесное озера Изложье, по старинным поверьям вода и ил из озера лечат от многих недугов. Возможно это только легенда, но именно здесь, на окраинах дереви, потомки Сенки Оксентьева молотили свой урожай, собранный с тех самых обеж, что упомянуты в писцовых книгах.</p>
+          <span class="card-tag">Историческое место</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=75" alt="Спасс-Которское озеро" />
+        </div>
+        <div class="card-body">
+          <div class="card-icon"><i class="fa-solid fa-lake"></i></div>
+          <h3 class="card-title">Чистейшее озеро</h3>
+          <p class="card-text">Зеркало воды среди вековых сосен — место тишины и покоя. Ранним утром здесь плавает туман, а отражение деревьев создаёт ощущение двух миров. Идеально для рыбалки, прогулок и созерцания природы.</p>
+          <span class="card-tag">Природа</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1548407260-da850faa41e3?w=600&q=75" alt="Часовня Николая Чудотворца" />
+        </div>
+        <div class="card-body">
+          <div class="card-icon"><i class="fa-solid fa-church"></i></div>
+          <h3 class="card-title">Часовня Николая Чудотворца</h3>
+          <p class="card-text">Деревянная часовня, возведённая в конце XIX века. Люди, жившие здесь, молились Николаю как покровителю путников и земледельцев — традиция, которая жива по сей день. В послевоенное время часовня была утрачена, но Бог даст и люди ее восстановят. </p>
+          <span class="card-tag">Духовное наследие</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <p class="section-label">Галерея</p>
+    <h2 class="section-title">Аксентьево<br><em>в образах</em></h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900&q=80" alt="Деревня на рассвете" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Лес" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80" alt="Поле" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80" alt="Туман в лесу" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=600&q=80" alt="Река" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Контакты</p>
+    <h2 class="section-title">Найдите нас<br>на <em>Ленинградской земле</em></h2>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <strong>Адрес</strong>
+            <span>Ленинградская область, Лужский район,<br>д. Пушкино</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <strong>Телефон</strong>
+            <a href="tel:+78162000000">+7 (812) 123-45-67</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div>
+            <strong>Электронная почта</strong>
+            <a href="mailto:info@oksentyevo.ru">info@oksentyevo.ru</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <strong>Режим приёма гостей</strong>
+            <span>Ежедневно, с рассвета до заката</span>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" aria-label="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
+          <a href="#" aria-label="Одноклассники"><i class="fa-brands fa-odnoklassniki"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80"
+          alt="Карта местности"
+          style="filter: sepia(.3) saturate(.9);"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    &copy; 2025 <strong>Деревня Аксентьево, ныне Пушкино</strong> — 
+    Впервые упомянута в писцовых книгах в <strong>1498 году</strong><br>
+    <a href="#hero">↑ Наверх</a>
+  </p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Наверх"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script>
+  // Nav toggle
+  const toggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Back to top
+  const backTop = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    backTop.classList.toggle('visible', window.scrollY > 300);
+  });
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Nav compact on scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 80 ? '.6rem 3rem' : '1rem 3rem';
+  });
+</script>
+</body>
+</html>
